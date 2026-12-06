@@ -18,7 +18,9 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 // The gate in the competition rules: a whole PNG or JPEG, at most
-// 1 MiB (1,048,576 bytes) and 1024 by 1024 pixels.
+// 1 MiB (1,048,576 bytes) and 1024 by 1024 pixels. Both formats are
+// accepted because the shipped file could be either; the magic-byte
+// check in inspectImage decides which dimension reader runs.
 const MAX_BYTES = 1_048_576;
 const MAX_DIMENSION = 1024;
 
